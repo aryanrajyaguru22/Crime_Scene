@@ -1,147 +1,57 @@
-# Crime Scene Object Detection & Automated Report Generation
- 
-> Custom YOLOv8 forensic object detector with NLP-powered automated reporting  
-> `Python` `YOLOv8` `OpenCV` `NLP` `PyTorch` `Object Detection`
- 
----
- 
-## 🎯 Problem
- 
-Forensic investigators manually review crime scene images to identify weapons, evidence, and suspicious items — then write reports by hand. This is slow, subjective, and creates documentation backlogs in active investigations.
- 
----
- 
-## 💡 Solution
- 
-An AI pipeline that does two things automatically:
- 
-1. **Detects objects** in crime scene images using a custom-trained YOLOv8 model
-2. **Generates a structured forensic report** from detection results using NLP
- 
-No manual annotation of findings. No manual report writing.
- 
----
+# Crime Scene Object Detection & Report Generation
 
-## 🔬 Model Details
- 
-### Object Detection — YOLOv8 (Custom Trained)
-- **Not a generic pretrained model** — trained specifically on forensic domain imagery
-- Detects: weapons, evidence items, suspicious objects
-- Multiple training iterations with accuracy improvements across rounds
-- Built on the YOLOv8 architecture for real-time capable inference
- 
-### Report Generation — NLP Pipeline
-- Processes detection results (class, confidence, bounding box) into structured text
-- Outputs formatted forensic investigation reports automatically
-- Eliminates the manual documentation bottleneck for analysts
- 
----
+Django web app: upload a crime-scene image, run a custom-trained YOLOv5 detector
+(weapons / windows), and download a PDF report containing the case details and
+the annotated image.
 
-## 🏗️ Pipeline
- 
+> Team project (4 contributors). See Contributors.
+
+## Pipeline
 ```
-Crime Scene Image
-       │
-       ▼
-┌─────────────────┐
-│  YOLOv8 Model   │  ←── Custom trained on forensic imagery
-│  (Detection)    │
-└────────┬────────┘
-         │  Detection results (objects, confidence scores, locations)
-         ▼
-┌─────────────────┐
-│  NLP Pipeline   │  ←── Converts detections to structured language
-│  (Reporting)    │
-└────────┬────────┘
-         │
-         ▼
-  Forensic Report (automated)
+Image upload (Django form) -> YOLOv8 detector (merged_model.pt) -> annotated image
+        -> ReportLab PDF (case metadata + annotated image)
 ```
- 
----
-## 🚀 Features
 
-✅ AI-based crime scene documentation</br >
-✅ Image processing for enhanced evidence capture</br >
-✅ YOLO object detection integration</br >
-✅ Automated report generation for legal use</br >
-✅ Collaboration tools for investigators</br >
-✅ Real-time insights and analytics</br >
-✅ Ensures legal accuracy and integrity of evidence</br >
-
----
-
-## 💻 Tech Stack
-
-| Component | Technology |
+## Models
+| Weights | Purpose |
 |---|---|
-| Object Detection | YOLOv8 · PyTorch |
-| Image Processing | OpenCV · Python |
-| Report Generation | NLP · Python |
-| Data Processing | Pandas · NumPy |
-| Visualization | Matplotlib |
----
+| `models/weapon.pt` | weapon detection (used by the web app) |
+| `models/window.pt` | window detection |
+| `models/merged_model.pt` | combined detector |
 
----
+Trained with the YOLOv8 framework (checkpoints use the `models.yolo` layout).
+_Add: dataset source and size, class list, train/val split, image size, epochs,
+and mAP@0.5 / precision / recall on a held-out set._
 
+## Setup
+```bash
+git clone https://github.com/aryanrajyaguru22/Crime_Scene.git && cd Crime_Scene
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+git clone https://github.com/ultralytics/yolov8.git yolov8   # runtime the weights depend on
+python manage.py migrate
+python manage.py runserver
+```
+Open http://127.0.0.1:8000, upload one image, and download the PDF.
 
-## 🛠️ Installation & Setup
+## Screenshots
+![dashboard](assets/dashboard.png)
+![report](assets/report.png)
 
-1. **Clone the repository**
+## Current limitations
+- The PDF contains detections drawn on the image; it does not yet produce
+  narrative text from the detections (class, confidence, location).
+- No evaluation metrics published yet.
+- `observations/model_inference.py` is an unused ResNet18 stub.
 
-   ```bash
-   git clone https://github.com/aryanrajyaguru22/Crime_Scene.git
-   cd Crime_Scene
-   ```
+## Roadmap
+- [ ] Template-based report text from detections (counts, classes, confidence)
+- [ ] Publish mAP / precision / recall and a confusion matrix
+- [ ] Unit tests for the upload and report views
+- [ ] Dockerfile
 
-2. **Create a virtual environment**
+## Contributors
+Aryan Rajyaguru, Princy Patel, Mahek Patel, Umang Jadeja
 
-   ```bash
-   python -m venv venv
-   # On Windows
-   venv\Scripts\activate
-   # On Linux/Mac
-   source venv/bin/activate
-   ```
-
-3. **Install lightweight dependencies**
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-
-4. **Run the application**
-
-   ```bash
-   python manage.py runserver
-   ```
-
----
-
-
-## 📊 Sample Output
-
-![dashboard](assets/dashboard.png)<br />
-![report](assets/report.png)<br />
-
----
-
-## 👨‍💻 Contributors
-
-✨ **Aryan Rajyaguru** - [GitHub](https://github.com/aryanrajyaguru22)</br >
-✨ **Princy Patel** - [GitHub](https://github.com/Princy9114)</br >
-✨ **Mahek Patel** - [GitHub](https://github.com/MahekPatel11)</br >
-✨ **Umang Jadeja** - [GitHub](https://github.com/umang2640)</br >
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 🌟 Show your support
-
-If you find this project useful, give it a ⭐ to help others discover it!
+## License
+MIT
