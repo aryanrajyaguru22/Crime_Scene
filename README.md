@@ -15,8 +15,8 @@ Image upload (Django form) -> YOLOv8 detector (merged_model.pt) -> annotated ima
 ## Models
 | Weights | Purpose |
 |---|---|
-| `models/weapon.pt` | weapon detection (used by the web app) |
-| `models/window.pt` | window detection |
+| `models/weapon.pt` | weapon detection |
+| `models/window.pt` | broken window detection |
 | `models/merged_model.pt` | combined detector |
 
 Trained with the YOLOv8 framework (checkpoints use the `models.yolo` layout).
