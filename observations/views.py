@@ -22,7 +22,7 @@ def load_model():
     if not os.path.exists(model_path):
         raise FileNotFoundError(f"Model not found at: {model_path}")
 
-    sys.path.append(os.path.join(settings.BASE_DIR, 'yolov5'))
+    sys.path.append(os.path.join(settings.BASE_DIR, 'yolov8'))
     from models.common import DetectMultiBackend
     model = DetectMultiBackend(model_path, device='cpu')
     model.eval()
